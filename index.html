@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Database JMO LASIK</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 16px;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input,
+        button {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+        }
+
+        button.secondary {
+            background: #475569;
+        }
+
+        button.danger {
+            background: #dc2626;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f1f5f9;
+            position: sticky;
+            top: 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 75vh;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="appError" class="error hide"></div>
+
+        <!-- Header -->
+        <div class="card row" style="justify-content: space-between;">
+            <div>
+                <h2 style="margin:0;">Data JMO LASIK</h2>
+                <div id="statusText" class="muted">Menyiapkan aplikasi...</div>
+            </div>
+            <div class="row">
+                <input id="searchInput" type="search" placeholder="Cari Kode, KPJ, PT, Kab/Kec..."
+                    style="min-width:240px;" />
+                <button id="btnClearSearch" class="secondary hide">Reset</button>
+                <button id="btnReloadAll" class="secondary">Muat Ulang Semua</button>
+            </div>
+        </div>
+
+        <!-- Panel Admin (hanya muncul jika ?admin=1) -->
+        <div id="adminPanel" class="card hide">
+            <div id="loginBox" class="row">
+                <strong>Login Admin:</strong>
+                <input id="adminEmail" type="email" placeholder="Email admin" />
+                <input id="adminPassword" type="password" placeholder="Password" />
+                <button id="btnLogin">Masuk</button>
+                <span id="authStatus" class="muted"></span>
+            </div>
+
+            <div id="adminControls" class="hide">
+                <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+                    <strong>Mode Admin Aktif (<span id="adminEmailLabel"></span>)</strong>
+                    <button id="btnLogout" class="secondary">Keluar</button>
+                </div>
+
+                <form id="dataForm">
+                    <input type="hidden" id="editDocId" />
+                    <div id="formFields" class="grid"></div>
+                    <div class="row">
+                        <button type="submit" id="btnSave">Simpan Data</button>
+                        <button type="button" id="btnCancelEdit" class="secondary hide">Batal Edit</button>
+                        <span id="formStatus" class="muted"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabel Data -->
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr id="tableHead"></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="row" style="justify-content: space-between; margin-top: 12px;">
+                <div id="pageInfo" class="muted">Total: 0 data</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
